@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 允许局域网 http 地址；公网隧道为 https 时不受影响 -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

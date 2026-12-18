@@ -1,0 +1,560 @@
+/* =====================================================================
+   黄河护哨 · 视觉主题
+   配色取自宁夏沿黄地貌：贺兰墨蓝、黄河赭金、沙坡头米沙、岩画朱砂
+   ===================================================================== */
+:root {
+  /* 墨色与文字 */
+  --ink-900: #26221c;
+  --ink-700: #4a4238;
+  --ink-600: #6b6153;
+  --ink-400: #9a8e7c;
+
+  /* 贺兰山墨蓝 */
+  --river-900: #172a34;
+  --river-700: #234556;
+  --river-500: #3d6b7d;
+  --river-100: #e8f0f2;
+
+  /* 黄河赭金 */
+  --gold-700: #a9743f;
+  --gold-500: #c8a15b;
+  --gold-300: #e2c58c;
+  --gold-100: #f6ecd9;
+
+  /* 沙坡头米沙 */
+  --sand-100: #f5ecdc;
+  --sand-200: #efe3cf;
+
+  /* 岩画朱砂 */
+  --seal-red: #a8322a;
+
+  /* 语义色 */
+  --danger: #b23a2e;
+  --warning: #c07a1e;
+  --success: #4a7c59;
+
+  --line: #e6ddcd;
+  --paper: #fbf8f2;
+  --radius: 10px;
+
+  /* Element Plus 主色：贺兰墨蓝 */
+  --el-color-primary: #234556;
+  --el-color-primary-light-3: #3d6b7d;
+  --el-color-primary-light-5: #6f919f;
+  --el-color-primary-light-7: #a9c0c8;
+  --el-color-primary-light-9: #eef4f5;
+  --el-color-primary-dark-2: #172a34;
+  --el-border-radius-base: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  color: var(--ink-900);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 10% 4%, rgba(200, 161, 91, 0.08), transparent 40%),
+    radial-gradient(circle at 92% 0%, rgba(35, 69, 86, 0.06), transparent 34%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- 整体框架 ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 238px;
+  height: 100vh;
+  color: #f4efe4;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(200, 161, 91, 0.16), transparent 42%),
+    linear-gradient(180deg, #12232c 0%, #172a34 52%, #1f3f4b 100%);
+  border-right: 1px solid rgba(200, 161, 91, 0.22);
+  box-shadow: 8px 0 28px rgba(23, 42, 52, 0.14);
+  overflow: hidden;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 22px 16px 18px;
+  border-bottom: 1px solid rgba(200, 161, 91, 0.18);
+}
+
+/* 印章式标识 */
+.sidebar-seal,
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #b8402f, #8f2b21);
+  color: #fff6e8;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 23px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 235, 205, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+.brand-copy strong {
+  display: block;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', 'Songti SC', serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+  color: #f7f1e3;
+}
+
+.brand-copy span {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: rgba(226, 197, 140, 0.7);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 10px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  letter-spacing: 0.4px;
+  color: rgba(244, 239, 228, 0.76);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.sidebar-nav a:hover {
+  color: #fff;
+  background: rgba(200, 161, 91, 0.12);
+}
+
+.sidebar-nav a.active {
+  color: #fff9ec;
+  background: linear-gradient(90deg, rgba(200, 161, 91, 0.24), rgba(200, 161, 91, 0.06));
+  box-shadow: inset 3px 0 0 var(--gold-500);
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--gold-300);
+  opacity: 0.9;
+}
+
+.sidebar-nav a.active .menu-icon {
+  color: var(--gold-500);
+  opacity: 1;
+}
+
+/* 侧栏底部：贺兰山与黄河 */
+.sidebar-landscape {
+  margin-top: auto;
+  padding: 0 4px;
+}
+
+.sidebar-landscape svg {
+  display: block;
+  width: 100%;
+  height: 106px;
+}
+
+.landscape-caption {
+  padding: 0 0 8px;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', serif;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: rgba(226, 197, 140, 0.66);
+}
+
+.sidebar-meta {
+  padding: 10px 16px 16px;
+  border-top: 1px solid rgba(200, 161, 91, 0.12);
+  font-size: 10px;
+  color: rgba(244, 239, 228, 0.38);
+  letter-spacing: 0.5px;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo-banner {
+  padding: 5px 12px;
+  background: linear-gradient(90deg, #f7efdf, #fbf5e9, #f7efdf);
+  border-bottom: 1px solid rgba(200, 161, 91, 0.18);
+  color: #8a6b3f;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 26px;
+  background: rgba(251, 248, 242, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.app-topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(200, 161, 91, 0.6), transparent);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.back-btn {
+  align-self: center;
+  padding: 0 6px;
+  color: var(--ink-500, #5b6b78);
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  color: var(--gold-700, #a9772a);
+}
+
+.title-ornament {
+  align-self: center;
+  width: 5px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-500), var(--gold-700));
+}
+
+.topbar-title {
+  font-family: 'Songti SC', 'SimSun', 'STSong', serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--river-900);
+}
+
+.topbar-date {
+  font-size: 11px;
+  color: var(--ink-400);
+  letter-spacing: 0.5px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(168, 50, 42, 0.28);
+  border-radius: 999px;
+  background: #fdf5f2;
+  color: var(--seal-red);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.alert-btn:hover {
+  background: #fbe9e4;
+}
+
+.alert-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--seal-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.alert-count.is-zero {
+  background: #c9bda9;
+}
+
+.refresh-note {
+  font-size: 10px;
+  color: var(--ink-400);
+}
+
+/* 顶部用户区 */
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold-100);
+  border: 1px solid rgba(200, 161, 91, 0.4);
+  color: var(--gold-700);
+  font-family: 'KaiTi', serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.user-meta strong {
+  font-size: 12px;
+  color: var(--ink-900);
+}
+
+.user-meta span {
+  font-size: 10px;
+  color: var(--ink-400);
+}
+
+.logout-btn {
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 26px 36px;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 26px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent, rgba(200, 161, 91, 0.05));
+  color: var(--ink-400);
+  font-size: 11px;
+}
+
+.footer-theme {
+  font-family: 'KaiTi', 'STKaiti', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gold-700);
+}
+
+/* ---------- 通用页面元素 ---------- */
+.page-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-family: 'Songti SC', 'SimSun', 'STSong', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--river-900);
+}
+
+.page-subtitle {
+  margin: 0 0 18px;
+  color: var(--ink-600);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.card {
+  position: relative;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-top: 2px solid rgba(200, 161, 91, 0.32);
+  border-radius: var(--radius);
+  background: #fffdf9;
+  box-shadow: 0 10px 26px rgba(74, 66, 56, 0.06);
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  padding-left: 11px;
+  border-left: 3px solid var(--gold-500);
+  font-family: 'Songti SC', 'SimSun', 'STSong', serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--river-900);
+}
+
+.muted {
+  color: var(--ink-400);
+  font-size: 12px;
+}
+
+.mono {
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Element Plus 细节：表头与输入框暖色化 */
+.el-table th.el-table__cell {
+  background: #faf4e8 !important;
+  color: var(--ink-700);
+  font-weight: 600;
+}
+
+.el-table {
+  --el-table-border-color: var(--line);
+  --el-table-header-text-color: var(--ink-700);
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--gold-500) inset;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar-brand {
+    padding: 14px 16px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    padding: 8px 12px;
+    overflow-x: auto;
+  }
+
+  .sidebar-nav a {
+    white-space: nowrap;
+  }
+
+  .sidebar-landscape,
+  .sidebar-meta {
+    display: none;
+  }
+
+  .app-main {
+    padding: 16px 14px 28px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-date,
+  .refresh-note {
+    display: none;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-topbar {
+    padding: 0 14px;
+  }
+
+  .alert-text {
+    display: none;
+  }
+
+  .user-meta {
+    display: none;
+  }
+}
